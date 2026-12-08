@@ -8,7 +8,7 @@
 
 [Tools](#the-public-toolkit) · [Research](#research-direction) · [Working rule](#working-rule) · [Contact](#contact)
 
-**Independent AI safety researcher and systems architect building evidence-gated methods for multi-agent systems.**
+**Founder of Difference Theory LLC and independent AI safety researcher building evidence-gated methods for multi-agent systems.**
 
 > I build AI systems that have to show their work before their outputs can authorize action.
 
@@ -20,6 +20,8 @@ My current work asks a practical question: when several AI agents agree, what wo
 
 - **Record a command:** [receipt-run-lite](https://github.com/regsaddler/receipt-run-lite#quickstart) captures what ran and what it returned.
 - **Explore answer stability:** [semantic-entropy](https://github.com/regsaddler/semantic-entropy#quickstart) includes an offline self-check and a published failed extension.
+- **Monitor dependency changes:** [osv-threat-delta](https://github.com/regsaddler/osv-threat-delta#quick-start) preserves exact OSV evidence and reports what changed.
+- **Check Word review residue:** [docx-residue-check](https://github.com/regsaddler/docx-residue-check#run-it) inspects local DOCX packages without uploading documents.
 - **See the research:** [Difference Theory](https://differencetheory.com) explains the broader direction.
 
 <a id="public-work"></a>
@@ -47,6 +49,24 @@ A small standard-library wrapper that preserves what a local command actually re
 - Keeps raw command arguments out of the receipt unless explicitly requested.
 - Refuses to overwrite existing output paths.
 - States its limits mechanically: unsigned, not independently validated, and not proof of correctness.
+
+### [osv-threat-delta](https://github.com/regsaddler/osv-threat-delta)
+
+A dependency-security instrument for exact, hash-pinned Python lockfiles.
+
+- Preserves the bounded OSV response as evidence.
+- Separates new, changed, and resolved advisories.
+- Reconstructs findings from retained inputs.
+- Cannot install, upgrade, quarantine, deploy, or claim exploitability.
+
+### [docx-residue-check](https://github.com/regsaddler/docx-residue-check)
+
+A local, standard-library inspection helper for review residue in Word documents.
+
+- Checks comments, revisions, selected metadata, hidden-text settings, and package residue.
+- Emits bounded JSON findings without document body text.
+- Rejects malformed or unsupported packages as unverified.
+- Does not upload, alter, or authorize publication of documents.
 
 ## Research direction
 
@@ -80,6 +100,6 @@ I founded [Difference Theory](https://differencetheory.com) after a career in en
 
 ## Contact
 
-[Difference Theory](https://differencetheory.com) · [LinkedIn](https://www.linkedin.com/in/zaibatsu/) · [semantic-entropy](https://github.com/regsaddler/semantic-entropy)
+[Research grants and fixed-scope audits](https://differencetheory.com/#work) · [Difference Theory](https://differencetheory.com) · [@zaibatsu](https://x.com/zaibatsu)
 
 I am open to technical review, adversarial probes, and research conversations about dependable multi-agent systems.
