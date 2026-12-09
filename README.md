@@ -4,11 +4,11 @@
 
 <h2 align="center">Evidence before action.</h2>
 
-# Reg Saddler
+# Reg Saddler (@zaibatsu) — Founder & Principal Researcher, Difference Theory
 
 [Tools](#the-public-toolkit) · [Research](#research-direction) · [Working rule](#working-rule) · [Contact](#contact)
 
-**Founder of Difference Theory LLC and independent AI safety researcher building evidence-gated methods for multi-agent systems.**
+**Building evidence-gated methods for multi-agent systems, grounded in eighteen years across enterprise systems, networks, security, migrations, and recovery.**
 
 > I build AI systems that have to show their work before their outputs can authorize action.
 
@@ -22,7 +22,16 @@ My current work asks a practical question: when several AI agents agree, what wo
 - **Explore answer stability:** [semantic-entropy](https://github.com/regsaddler/semantic-entropy#quickstart) includes an offline self-check and a published failed extension.
 - **Monitor dependency changes:** [osv-threat-delta](https://github.com/regsaddler/osv-threat-delta#quick-start) preserves exact OSV evidence and reports what changed.
 - **Check Word review residue:** [docx-residue-check](https://github.com/regsaddler/docx-residue-check#run-it) inspects local DOCX packages without uploading documents.
-- **See the research:** [Difference Theory](https://differencetheory.com) explains the broader direction.
+- **See the research:** [Difference Theory](https://differencetheory.com/) explains the broader direction; [Boundary Snapshot 01](https://differencetheory.com/boundary-snapshot-01/) shows a public instrument.
+
+## Public Instruments
+
+| Tool | Focus | Fail-Closed Boundary | Repo |
+| --- | --- | --- | --- |
+| semantic-entropy | Answer-stability screening | Stable answers are not treated as true | [Repository](https://github.com/regsaddler/semantic-entropy) |
+| receipt-run-lite | Local command receipts | A receipt is not proof of correctness and existing outputs are never overwritten | [Repository](https://github.com/regsaddler/receipt-run-lite) |
+| osv-threat-delta | Exact lockfile advisory deltas | Findings cannot authorize installation, remediation, quarantine, or deployment | [Repository](https://github.com/regsaddler/osv-threat-delta) |
+| docx-residue-check | Read-only DOCX residue inspection | Files stay local; malformed or unsupported packages remain unverified | [Repository](https://github.com/regsaddler/docx-residue-check) |
 
 <a id="public-work"></a>
 
@@ -96,10 +105,12 @@ My work therefore follows a short loop:
 
 ## Background
 
-I founded [Difference Theory](https://differencetheory.com) after a career in enterprise systems, networks, security, migrations, and recovery. Earlier public work included digital publishing and information propagation at scale. I was a founding co-host of [*The Drill Down*](https://geeksofdoom.com/2012/09/21/the-drill-down-249-flashback-to-number-one) and returned for its [500th episode](https://geeksofdoom.com/2017/11/10/drill-down-500-ten-years-tech).
+I founded [Difference Theory](https://differencetheory.com/) after a career in enterprise systems, networks, security, migrations, and recovery. Earlier public work included digital publishing and information propagation at scale. I was a founding co-host of [*The Drill Down*](https://geeksofdoom.com/2012/09/21/the-drill-down-249-flashback-to-number-one) and returned for its [500th episode](https://geeksofdoom.com/2017/11/10/drill-down-500-ten-years-tech).
 
 ## Contact
 
-[Research grants and fixed-scope audits](https://differencetheory.com/#work) · [Difference Theory](https://differencetheory.com) · [@zaibatsu](https://x.com/zaibatsu)
+[Research grants and fixed-scope audits](https://differencetheory.com/#work) · [Difference Theory](https://differencetheory.com/) · [@zaibatsu](https://x.com/zaibatsu) · [Claude profile](https://claude.ai/u/zaibatsu)
+
+**Live edge posture (verified December 9, 2026):** TLS 1.3 minimum · X25519MLKEM768 key agreement · DNSSEC authenticated. Edge and DNS observation only; the public WebPKI leaf remains classical ECDSA.
 
 I am open to technical review, adversarial probes, and research conversations about dependable multi-agent systems.
