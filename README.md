@@ -24,19 +24,19 @@ I spent eighteen years working on enterprise systems, networks, security, migrat
 
 These are fictional cases you can run locally. Pick one. Change a fact and see which decisions should change with it.
 
-[![Boundary Snapshot. Twelve counts match. Eight decisions flip.](assets/field-guide/01-logs.png)](https://github.com/regsaddler/boundary-snapshot)
+[![Boundary Snapshot. Twelve counts match. Eight decisions flip.](assets/field-guide/01-logs.jpg)](https://github.com/regsaddler/boundary-snapshot)
 
 [Boundary Snapshot](https://github.com/regsaddler/boundary-snapshot#try-the-handoff) · Two release logs agree on every summary count. Ask about one patch, in one region, at one time. One says yes. The other says no.
 
-[![Consensus Is Not Evidence. Five reports trace back to one bulletin. Were there five independent checks?](assets/field-guide/02-bridge.png)](https://github.com/regsaddler/consensus-is-not-evidence)
+[![Consensus Is Not Evidence. Five reports trace back to one bulletin. Were there five independent checks?](assets/field-guide/02-bridge.jpg)](https://github.com/regsaddler/consensus-is-not-evidence)
 
 Are these independent reports? [Consensus Is Not Evidence](https://github.com/regsaddler/consensus-is-not-evidence#follow-the-reports) traces the radio and the map back to the same bulletin. We know who quoted whom, not who saw the bridge.
 
-[![Decision Diff. New copy, missing photo terms, same layout.](assets/field-guide/03-guide.png)](https://github.com/regsaddler/decision-diff)
+[![Decision Diff. New draft. What is on hold? The photo terms are missing.](assets/field-guide/03-guide.jpg)](https://github.com/regsaddler/decision-diff)
 
 [Decision Diff](https://github.com/regsaddler/decision-diff#compare-the-records) · A museum revises its guide and loses the photo terms. Printing waits. Does the designer need to start over?
 
-[![Chief of Staff Lite. Two yes votes hide a change from both to either.](assets/field-guide/04-rule.png)](https://github.com/regsaddler/chief-of-staff-lite)
+[![Chief of Staff Lite. Two yes votes hide a change from both to either.](assets/field-guide/04-rule.jpg)](https://github.com/regsaddler/chief-of-staff-lite)
 
 [Chief of Staff Lite](https://github.com/regsaddler/chief-of-staff-lite#try-your-own-votes) · An assistant changes **both** to **either**. With two yes votes, both rules say Ready. Now take away one yes.
 
@@ -59,7 +59,7 @@ The new version needed to catch at least two more errors on that test set. **It 
 - [OSV Threat Delta](https://github.com/regsaddler/osv-threat-delta#quick-start) shows which advisories changed for pinned Python dependencies. A live scan shares package names and versions with OSV.
 - [DOCX Residue Check](https://github.com/regsaddler/docx-residue-check#run-it) inspects local DOCX packages without uploading documents. It looks for comments, revisions and other review traces.
 
-[![A field guide to nine projects. Choose a question about evidence, decisions or records.](assets/field-guide/05-atlas.png)](FIELD-GUIDE.md)
+[![A field guide to nine projects. Choose a question about evidence, decisions or records.](assets/field-guide/05-atlas.jpg)](FIELD-GUIDE.md)
 
 [Explore all nine projects](FIELD-GUIDE.md) · [Boundary Snapshot 01 on the web](https://differencetheory.com/boundary-snapshot-01/)
 
@@ -68,7 +68,7 @@ The new version needed to catch at least two more errors on that test set. **It 
 A fluent answer is not a verified answer. Before a test, say what would change the decision. Afterwards, keep the result that didn't go your way.
 
 <p align="center">
-  <img src="assets/evidence-gate.svg" alt="Claim to receipt to verifier to action, with failed checks preserved as residue" width="100%">
+  <img src="assets/evidence-gate.svg" alt="Claim to receipt to verifier. A pass allows action; a failed check stays on record for review." width="100%">
 </p>
 
 ## Contact
