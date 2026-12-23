@@ -1,116 +1,89 @@
+# Reg Saddler
+
+**Founder & Principal Researcher, [Difference Theory](https://differencetheory.com/)** · [@zaibatsu](https://x.com/zaibatsu)
+
+[Four demos](#four-ways-a-handoff-can-go-wrong) · [Field guide](FIELD-GUIDE.md) · [The test we failed](#why-we-kept-the-simpler-version) · [Contact](#contact)
+
 <p align="center">
   <img src="assets/evidence-lab-hero.jpg" alt="Difference Theory logo-inspired artwork: a chrome mask marked with phi beside an evidence graph" width="100%">
 </p>
 
-<h2 align="center">Evidence before action.</h2>
+## Evidence before action.
 
-# Reg Saddler (@zaibatsu) — Founder & Principal Researcher, Difference Theory
+**The radio says the bridge is open. So does the map. Would you send the truck?**
 
-[Tools](#the-public-toolkit) · [Research](#research-direction) · [Working rule](#working-rule) · [Contact](#contact)
+I'd like to know who actually saw the bridge.
 
-**Building evidence-gated methods for multi-agent systems, grounded in eighteen years across enterprise systems, networks, security, migrations, and recovery.**
-
-> I build AI systems that have to show their work before their outputs can authorize action.
-
-My current work asks a practical question: when several AI agents agree, what would justify treating that agreement as evidence rather than repetition? I build small, inspectable tools for provenance, verifier independence, adversarial testing, and fail-closed decisions.
+I spent eighteen years working on enterprise systems, networks, security, migrations and recovery. Today I build small tools to ask a similar question of AI agents: when they agree, what did each one check for itself?
 
 <a id="start-here"></a>
 
-## Choose a starting point
-
-- **Record a command:** [receipt-run-lite](https://github.com/regsaddler/receipt-run-lite#quickstart) captures what ran and what it returned.
-- **Explore answer stability:** [semantic-entropy](https://github.com/regsaddler/semantic-entropy#quickstart) includes an offline self-check and a published failed extension.
-- **Monitor dependency changes:** [osv-threat-delta](https://github.com/regsaddler/osv-threat-delta#quick-start) preserves exact OSV evidence and reports what changed.
-- **Check Word review residue:** [docx-residue-check](https://github.com/regsaddler/docx-residue-check#run-it) inspects local DOCX packages without uploading documents.
-- **See the research:** [Difference Theory](https://differencetheory.com/) explains the broader direction; [Boundary Snapshot 01](https://differencetheory.com/boundary-snapshot-01/) shows a public instrument.
-
-## Public Instruments
-
-| Tool | Focus | Fail-Closed Boundary | Repo |
-| --- | --- | --- | --- |
-| semantic-entropy | Answer-stability screening | Stable answers are not treated as true | [Repository](https://github.com/regsaddler/semantic-entropy) |
-| receipt-run-lite | Local command receipts | A receipt is not proof of correctness and existing outputs are never overwritten | [Repository](https://github.com/regsaddler/receipt-run-lite) |
-| osv-threat-delta | Exact lockfile advisory deltas | Findings cannot authorize installation, remediation, quarantine, or deployment | [Repository](https://github.com/regsaddler/osv-threat-delta) |
-| docx-residue-check | Read-only DOCX residue inspection | Files stay local; malformed or unsupported packages remain unverified | [Repository](https://github.com/regsaddler/docx-residue-check) |
-
 <a id="public-work"></a>
 
----
+## Four ways a handoff can go wrong
 
-## The public toolkit
+These are fictional cases you can run locally. Pick one. Change a fact and see which decisions should change with it.
 
-### [semantic-entropy](https://github.com/regsaddler/semantic-entropy)
+[![Boundary Snapshot. Twelve counts match. Eight decisions flip.](assets/field-guide/01-logs.png)](https://github.com/regsaddler/boundary-snapshot)
 
-A standard-library-only Python implementation of semantic-entropy screening for answer stability.
+[Boundary Snapshot](https://github.com/regsaddler/boundary-snapshot#try-the-handoff) · Two release logs agree on every summary count. Ask about one patch, in one region, at one time. One says yes. The other says no.
 
-- Runs locally against OpenAI-compatible endpoints.
-- Includes 45 deterministic self-checks.
-- Treats stability as a screening signal, never as truth.
-- Publishes the preregistration and negative result from an extension that failed its own criteria.
+[![Consensus Is Not Evidence. Five reports trace back to one bulletin. Were there five independent checks?](assets/field-guide/02-bridge.png)](https://github.com/regsaddler/consensus-is-not-evidence)
 
-That last point matters. I kept the simpler version instead of tuning the experiment until it passed.
+Are these independent reports? [Consensus Is Not Evidence](https://github.com/regsaddler/consensus-is-not-evidence#follow-the-reports) traces the radio and the map back to the same bulletin. We know who quoted whom, not who saw the bridge.
 
-### [receipt-run-lite](https://github.com/regsaddler/receipt-run-lite)
+[![Decision Diff. New copy, missing photo terms, same layout.](assets/field-guide/03-guide.png)](https://github.com/regsaddler/decision-diff)
 
-A small standard-library wrapper that preserves what a local command actually returned.
+[Decision Diff](https://github.com/regsaddler/decision-diff#compare-the-records) · A museum revises its guide and loses the photo terms. Printing waits. Does the designer need to start over?
 
-- Captures exit status, elapsed time, byte counts, and SHA-256 hashes.
-- Keeps raw command arguments out of the receipt unless explicitly requested.
-- Refuses to overwrite existing output paths.
-- States its limits mechanically: unsigned, not independently validated, and not proof of correctness.
+[![Chief of Staff Lite. Two yes votes hide a change from both to either.](assets/field-guide/04-rule.png)](https://github.com/regsaddler/chief-of-staff-lite)
 
-### [osv-threat-delta](https://github.com/regsaddler/osv-threat-delta)
+[Chief of Staff Lite](https://github.com/regsaddler/chief-of-staff-lite#try-your-own-votes) · An assistant changes **both** to **either**. With two yes votes, both rules say Ready. Now take away one yes.
 
-A dependency-security instrument for exact, hash-pinned Python lockfiles.
+<a id="research-direction"></a>
 
-- Preserves the bounded OSV response as evidence.
-- Separates new, changed, and resolved advisories.
-- Reconstructs findings from retained inputs.
-- Cannot install, upgrade, quarantine, deploy, or claim exploitability.
+## Why we kept the simpler version
 
-### [docx-residue-check](https://github.com/regsaddler/docx-residue-check)
+We tested a new version of [Semantic Entropy](https://github.com/regsaddler/semantic-entropy) by rephrasing questions and comparing answers across model families. In [one preregistered run](https://github.com/regsaddler/semantic-entropy/blob/main/receipts/PREREGISTRATION_v0.2_falsifier.md), we asked which iPhone was the latest. The local models agreed. Their answer was already out of date.
 
-A local, standard-library inspection helper for review residue in Word documents.
+The new version needed to catch at least two more errors on that test set. **It caught zero more.** [Read the result from that run and its limits.](https://github.com/regsaddler/semantic-entropy#the-failure-up-front)
 
-- Checks comments, revisions, selected metadata, hidden-text settings, and package residue.
-- Emits bounded JSON findings without document body text.
-- Rejects malformed or unsupported packages as unverified.
-- Does not upload, alter, or authorize publication of documents.
+<a id="the-public-toolkit"></a>
+<a id="public-instruments"></a>
 
-## Research direction
+## Tools for everyday work
 
-- Multi-agent influence, shared context, and shared-evidence dependence
-- Verifier independence and authority boundaries
-- Claim provenance, reproducible receipts, and negative controls
-- Context continuity without silently promoting stale state
-- Harness changes that must outperform boring baselines and survive removal tests
+- [Semantic Entropy](https://github.com/regsaddler/semantic-entropy#quickstart) compares answers to a repeated question. It includes 45 deterministic self-checks.
+
+- [Receipt Run Lite](https://github.com/regsaddler/receipt-run-lite#quickstart) records a command’s exit code and SHA-256 hashes of its output. The unsigned receipt doesn't prove the output is correct.
+- [OSV Threat Delta](https://github.com/regsaddler/osv-threat-delta#quick-start) shows which advisories changed for pinned Python dependencies. A live scan shares package names and versions with OSV.
+- [DOCX Residue Check](https://github.com/regsaddler/docx-residue-check#run-it) inspects local DOCX packages without uploading documents. It looks for comments, revisions and other review traces.
+
+[![A field guide to nine projects. Choose a question about evidence, decisions or records.](assets/field-guide/05-atlas.png)](FIELD-GUIDE.md)
+
+[Explore all nine projects](FIELD-GUIDE.md) · [Boundary Snapshot 01 on the web](https://differencetheory.com/boundary-snapshot-01/)
+
+## Working rule
+
+A fluent answer is not a verified answer. Before a test, say what would change the decision. Afterwards, keep the result that didn't go your way.
 
 <p align="center">
   <img src="assets/evidence-gate.svg" alt="Claim to receipt to verifier to action, with failed checks preserved as residue" width="100%">
 </p>
 
----
-
-## Working rule
-
-A fluent answer is not a verified answer. A clean test is not scientific validation. A failed experiment is useful when its falsifier, inputs, and limits remain visible.
-
-My work therefore follows a short loop:
-
-1. State what would change the decision.
-2. Pre-register the expected effect and failure condition.
-3. Compare against a simple baseline.
-4. Preserve the raw result and the negative case.
-5. Promote nothing from self-certification alone.
-
-## Background
-
-I founded [Difference Theory](https://differencetheory.com/) after a career in enterprise systems, networks, security, migrations, and recovery. Earlier public work included digital publishing and information propagation at scale. I was a founding co-host of [*The Drill Down*](https://geeksofdoom.com/2012/09/21/the-drill-down-249-flashback-to-number-one) and returned for its [500th episode](https://geeksofdoom.com/2017/11/10/drill-down-500-ten-years-tech).
-
 ## Contact
+
+For a fixed-scope audit, start with one decision your system makes and the evidence it relies on.
 
 [Research grants and fixed-scope audits](https://differencetheory.com/#work) · [Difference Theory](https://differencetheory.com/) · [@zaibatsu](https://x.com/zaibatsu) · [Claude profile](https://claude.ai/u/zaibatsu)
 
-**Live edge posture (verified December 9, 2026):** TLS 1.3 minimum · X25519MLKEM768 key agreement · DNSSEC authenticated. Edge and DNS observation only; the public WebPKI leaf remains classical ECDSA.
+<details>
+<summary>Background and a dated site check</summary>
 
-I am open to technical review, adversarial probes, and research conversations about dependable multi-agent systems.
+<a id="background"></a>
+
+Earlier public work included digital publishing and information propagation at scale. I was a founding co-host of [*The Drill Down*](https://geeksofdoom.com/2012/09/21/the-drill-down-249-flashback-to-number-one) and returned for its [500th episode](https://geeksofdoom.com/2017/11/10/drill-down-500-ten-years-tech).
+
+**Historical site check (verified December 9, 2026):** TLS 1.3 minimum · X25519MLKEM768 key agreement · DNSSEC authenticated. Edge and DNS observation only; the public WebPKI leaf remains classical ECDSA. This describes that check only, not current service.
+
+</details>
